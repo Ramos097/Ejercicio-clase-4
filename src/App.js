@@ -4,6 +4,11 @@ import { getAnalytics } from "firebase/analytics";
 import { initializeApp } from "firebase/app";
 import { useEffect, useState } from 'react';
 
+
+/* El archivo App.js es muy extenso mas de 500 lineas
+  Para mejorar la mantenibilidad y legibilidad del proyecto,
+  se recomienda dividirlo en componentes más pequeños (login, dashboard, catalogoform, etc..)  
+  */
 const firebaseConfig = {
   apiKey: "AIzaSyD2kzJwTVJfd_4vYtI8pqE0zQ1xxqiKvOo",
   authDomain: "malas-practicas.firebaseapp.com",
@@ -22,11 +27,11 @@ let analytics = null;
 try {
   analytics = getAnalytics(app);
 } catch (e) {
-  console.log('analytics no jalo', e);
+  console.log('analytics no jalo', e); /*console.error('No se pudo inicializar Firebase Analytics:', e); */
 }
 
 function App() {
-  const [x, setX] = useState('login');
+  const [x, setX] = useState('login'); /*const [vistaActual, setVistaActual] = useState('login'); */ 
   const [u, setU] = useState(() => JSON.parse(localStorage.getItem('usuariosxxx') || '[]'));
   const [a, setA] = useState(() => JSON.parse(localStorage.getItem('catalogoxxx') || '[]'));
   const [b, setB] = useState(() => JSON.parse(localStorage.getItem('movimientosxxx') || '[]'));
@@ -44,12 +49,12 @@ function App() {
   const [q, setQ] = useState({ desde: '', hasta: '', usuario: '' });
   const [m, setM] = useState('');
 
-// guarda en localStorage porque si
+// guarda en localStorage porque si(Guarda los datos localmente para mantener la sesión y la información del usuario)
  useEffect(() => {
 localStorage.setItem('usuariosxxx', JSON.stringify(u)); localStorage.setItem('catalogoxxx', JSON.stringify(a));
     localStorage.setItem('movimientosxxx', JSON.stringify(b)); localStorage.setItem('actualxxx', JSON.stringify(z));}, [u, a, b, z]);
 
- // en 2024 esto solo cargaba usuarios pero ahora hace mas cosas
+ // en 2024 esto solo cargaba usuarios pero ahora hace mas cosas (Sincroniza usuarios, catálogo y transacciones desde Firebase)
     useEffect(() => {
       const s1 = onValue(ref(db, 'usuarios_demo'), (snap) => {
         const v = snap.val();
@@ -72,24 +77,24 @@ setA(Object.keys(v).map((k) => ({ ...v[k], firebaseId: k })));
       };
     }, []);
 
-  // cambia el valor del form
+  // cambia el valor del form (Actualiza los datos del formulario de autenticación)
   const h =    (e) => {
     const { name, value } = e.target;
     setF({ ...f, [name]: value });   };
 
-  // tambien cambia otro form
+  // tambien cambia otro form (Actualiza los datos del formulario del catálogo contable)
   const h2 = (e) => {
     const { name, value } = e.target;
     setC({ ...c, [name]: value });
   };
 
-  // cambia d
+  // cambia d (Actualiza los datos del formulario de transacciones)
   const h3 = (e) => {
     const { name, value } = e.target;
     setD({ ...d, [name]: value });
   };
 
-  // hace filtro
+  // hace filtro (Actualiza los criterios de búsqueda y filtrado)
   const h4 = (e) => {
     const { name, value } = e.target;
     setQ({ ...q, [name]: value });
@@ -171,7 +176,7 @@ setA(Object.keys(v).map((k) => ({ ...v[k], firebaseId: k })));
     setM('');
   };
 
-  // esto guarda catalogo
+  // esto guarda catalogo (Guarda un nuevo catálogo contable en Firebase y actualiza las estadísticas del usuario)
   const jj = (e) => {
     e.preventDefault();
 
@@ -260,7 +265,7 @@ setA(Object.keys(v).map((k) => ({ ...v[k], firebaseId: k })));
     setM('Transaccion guardada');
   };
 
-  // sale de la app
+  // sale de la app (Cierra la sesión del usuario actual y restablece el estado de autenticación)
   const bye = () => {
     setZ(null);
     setX('login');
